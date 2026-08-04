@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="description" content="">
+    <meta name="description" content="">
+    <meta name="author" content="Diego Francisco da Silva">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./assets/css/style.css" />
+    <title>Papel & Cor — Sua Papelaria Criativa</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Fredoka+One&family=Open+Sans:wght@400;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+
+<body>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check"></i>
+        <span id="toastMsg">Item adicionado!</span>
+    </div>
+
+    <!-- CARRINHO OVERLAY -->
+
+    <div class="cart-overlay" id="cartOverlay" onclick="fecharCarrinho()"></div>
+
+    <!-- CARRINHO SIDEBAR -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-head">
+            <h3><i class="fas fa-shopping-bag"></i> Minha Sacola</h3>
+            <button class="cart-x" onclick="fecharCarrinho()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-body" id="cartBody">
+            <div class="cart-empty" id="cartEmpty">
+                <div class="e-emoji">🖍️</div>
+                <p>Sua sacola está vazia</p>
+                <span>Adicione materiais para seus estudos!</span>
+            </div>
+            <div id="cartItems"></div>
+        </div>
+        <div class="cart-foot" id="cartFoot" style="display:none">
+            <div class="cart-sub"><span>Subtotal</span><span id="cartSub">R$ 0,00</span></div>
+            <div class="cart-sub"><span>Frete</span><span style="color:var(--green);font-weight:700;">Grátis acima de R$
+                    100</span></div>
+            <div class="cart-tot"><span>Total</span><span id="cartTot">R$ 0,00</span></div>
+            <button class="cart-checkout"><i class="fas fa-lock"></i> Finalizar compra</button>
+            <button class="cart-wpp" onclick="pedirWpp()"><i class="fab fa-whatsapp"></i> Pedir pelo WhatsApp</button>
+        </div>
+    </div>
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+        <div class="topbar-msg">
+            <i class="fas fa-star"></i>
+            Frete grátis acima de <span>R$ 100</span> — Descontos especiais para professores!
+        </div>
+        <div class="topbar-right">
+            <a href="tel:1133334444" class="topbar-link"><i class="fas fa-phone"></i>(11) 3333-4444</a>
+            <a href="#" class="topbar-link"><i class="fas fa-map-marker-alt"></i>Nossa loja física</a>
+            <div class="topbar-social">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+                <a href="#"><i class="fab fa-pinterest-p"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav id="navbar">
+        <div class="nav-inner">
+            <a href="#" class="logo">
+                <div class="logo-icon"><i class="fas fa-pencil-ruler"></i></div>
+                <div class="logo-text">
+                    <span>Papel & Cor</span>
+                    <span>Sua Papelaria Criativa</span>
+                </div>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Início</a></li>
+                <li><a href="#destaques">Destaques</a></li>
+                <li><a href="#categorias">Categorias</a></li>
+                <li><a href="#ofertas">Ofertas</a></li>
+                <li><a href="#publico">Para Você</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <div class="nav-search-box">
+                    <input type="text" id="searchInput" placeholder="Buscar produtos..." />
+                    <button onclick="buscar()"><i class="fas fa-search"></i></button>
+                </div>
+                <a href="#" class="nav-ico" title="Minha conta"><i class="fas fa-user"></i></a>
+                <a href="#" class="nav-ico" title="Favoritos"><i class="fas fa-heart"></i></a>
+                <button class="nav-ico" onclick="abrirCarrinho()" title="Sacola">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-badge" id="cartBadge" style="display:none">0</span>
+                </button>
+                <a href="#destaques" class="nav-cta"><i class="fas fa-palette"></i> Ver Destaques</a>
+                <div class="hamburger" onclick="toggleMenu()">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#home" onclick="toggleMenu()">🏠 Início</a>
+            <a href="#destaques" onclick="toggleMenu()">✨ Destaques</a>
+            <a href="#categorias" onclick="toggleMenu()">🏷️ Categorias</a>
+            <a href="#ofertas" onclick="toggleMenu()">🔥 Ofertas</a>
+            <a href="#publico" onclick="toggleMenu()">🧑‍🏫 Para Você</a>
+            <a href="#sobre" onclick="toggleMenu()">ℹ️ Sobre</a>
+            <a href="#contato" onclick="toggleMenu()">📍 Contato</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-pattern"></div>
+
+        <div class="hero-inner">
+            <div>
+                <div class="hero-tag">
+                    <i class="fas fa-lightbulb"></i>
+                    Inspire sua criatividade e seus estudos!
+                </div>
+                <h1>
+                    Tudo para
+                    <em>professores</em>
+                    e <em>alunos</em>.
+                </h1>
+                <p class="hero-desc">
+                    Da sala de aula ao home office, temos os materiais perfeitos para você.
+                    Qualidade, variedade e preços que cabem no seu bolso.
+                </p>
+                <div class="hero-actions">
+                    <a href="#destaques" class="btn-purple">
+                        <i class="fas fa-star"></i>Ver Destaques
+                    </a>
+                    <a href="#categorias" class="btn-outline-purple">
+                        <i class="fas fa-tags"></i>Comprar por Categoria
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div>
+                        <div class="hs-num">5k+</div>
+                        <div class="hs-label">Produtos em estoque</div>
+                    </div>
+                    <div class="hs-div"></div>
+                    <div>
+                        <div class="hs-num">100+</div>
+                        <div class="hs-label">Marcas parceiras</div>
+                    </div>
+                    <div class="hs-div"></div>
+                    <div>
+                        <div class="hs-num">4.9★</div>
+                        <div class="hs-label">Avaliação média</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="hero-main">
+                    <img src="https://via.placeholder.com/380x480/8E24AA/FFFFFF?text=Material+Escolar"
+                        alt="Material Escolar" style="width:100%;height:100%;object-fit:cover;border-radius:16px;" />
+                </div>
+                <div class="hero-tag-float htf-1">
+                    <div class="htf-icon htf-yellow">🖍️</div>
+                    <div class="htf-text">
+                        <strong>Canetas</strong>
+                        <span>Coloridas</span>
+                    </div>
+                </div>
+                <div class="hero-tag-float htf-2">
+                    <div class="htf-icon htf-pink">📓</div>
+                    <div class="htf-text">
+                        <strong>Cadernos</strong>
+                        <span>Personalizados</span>
+                    </div>
+                </div>
+                <div class="hero-tag-float htf-3">
+                    <div class="htf-icon htf-blue">🎒</div>
+                    <div class="htf-text">
+                        <strong>Mochilas</strong>
+                        <span>Ergonômicas</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DIFERENCIAIS -->
+    <div class="difs">
+        <div class="dif-item">
+            <i class="fas fa-truck"></i>
+            <div>
+                <strong>Entrega Rápida</strong>
+                <span>Em todo o Brasil</span>
+            </div>
+        </div>
+        <div class="dif-item">
+            <i class="fas fa-award"></i>
+            <div>
+                <strong>Qualidade Premium</strong>
+                <span>Melhores marcas</span>
+            </div>
+        </div>
+        <div class="dif-item">
+            <i class="fas fa-credit-card"></i>
+            <div>
+                <strong>Parcelamento</strong>
+                <span>Em até 6x sem juros</span>
+            </div>
+        </div>
+        <div class="dif-item">
+            <i class="fas fa-percent"></i>
+            <div>
+                <strong>Descontos</strong>
+                <span>Para professores e alunos</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- CATEGORIAS -->
+    <section class="section-gray" id="categorias">
+        <div class="sec-header">
+            <div>
+                <div class="section-label">Explore</div>
+                <h2 class="section-title">Nossas <span>Categorias</span></h2>
+                <p class="section-sub">Encontre tudo o que você precisa para estudar, criar e organizar.</p>
+            </div>
+            <a href="#destaques" class="ver-mais">Ver todas as categorias <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+        <div class="cats-grid">
+            <a href="#" class="cat-card">
+                <div class="cat-icon" style="background:var(--purple-s);color:var(--purple-d);">🖊️</div>
+                <div class="cat-info">
+                    <strong>Canetas & Lápis</strong>
+                    <span>120+ produtos</span>
+                </div>
+            </a>
+            <a href="#" class="cat-card">
+                <div class="cat-icon" style="background:var(--pink-l);color:var(--pink);">📓</div>
+                <div class="cat-info">
+                    <strong>Cadernos & Blocos</strong>
+                    <span>80+ produtos</span>
+                </div>
+            </a>
+            <a href="#" class="cat-card">
+                <div class="cat-icon" style="background:var(--yellow);color:var(--yellow-d);">🎨</div>
+                <div class="cat-info">
+                    <strong>Materiais de Arte</strong>
+                    <span>90+ produtos</span>
+                </div>
+            </a>
+            <a href="#" class="cat-card">
+                <div class="cat-icon" style="background:var(--blue);color:var(--blue);">🎒</div>
+                <div class="cat-info">
+                    <strong>Mochilas & Estojos</strong>
+                    <span>50+ produtos</span>
+                </div>
+            </a>
+            <a href="#" class="cat-card">
+                <div class="cat-icon" style="background:var(--green);color:var(--green);">✂️</div>
+                <div class="cat-info">
+                    <strong>Escritório & Organização</strong>
+                    <span>150+ produtos</span>
+                </div>
+            </a>
+            <a href="#" class="cat-card">
+                <div class="cat-icon" style="background:var(--orange);color:var(--orange);">🎁</div>
+                <div class="cat-info">
+                    <strong>Presentes Criativos</strong>
+                    <span>70+ produtos</span>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- PRODUTOS EM DESTAQUE -->
+    <section class="section" id="destaques">
+        <div class="sec-header">
+            <div>
+                <div class="section-label">Nossos Favoritos</div>
+                <h2 class="section-title">Produtos em <span>Destaque</span></h2>
+                <p class="section-sub">Os itens mais amados por nossos clientes e as novidades que você não pode perder.
+                </p>
+            </div>
+            <a href="#destaques" class="ver-mais">Ver todos os produtos <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+        <div class="prods-grid" id="destaquesGrid">
+            <!-- Produtos serão renderizados aqui pelo JS -->
+        </div>
+    </section>
+
+    <!-- OFERTA DO DIA -->
+    <section class="oferta-day" id="ofertas">
+        <div class="oferta-day-inner">
+            <div class="od-left">
+                <div class="section-label">Oferta Especial</div>
+                <h2 class="section-title">Kit Essencial para <span>Estudantes</span></h2>
+                <p class="section-sub">Um kit completo com os materiais básicos e mais procurados, com um preço
+                    imperdível!</p>
+                <div class="od-price">
+                    <span class="od-de">De R$ 129,90</span>
+                    <span class="od-por">Por <small>R$</small> 89,90</span>
+                </div>
+                <div class="od-countdown">
+                    <div class="cd-item">
+                        <span id="cdH">00</span>
+                        <span>Horas</span>
+                    </div>
+                    <div class="cd-item">
+                        <span id="cdM">00</span>
+                        <span>Minutos</span>
+                    </div>
+                    <div class="cd-item">
+                        <span id="cdS">00</span>
+                        <span>Segundos</span>
+                    </div>
+                </div>
+                <button class="btn-purple"
+                    onclick="adicionarCarrinho('🎒','Kit Essencial para Estudantes',89.90,'Kits')">
+                    <i class="fas fa-shopping-bag"></i> Adicionar à Sacola
+                </button>
+            </div>
+            <div class="od-right">
+                <img src="https://via.placeholder.com/300x300/8E24AA/FFFFFF?text=Kit+Estudante" alt="Kit Estudante"
+                    class="od-img" />
+            </div>
+        </div>
+    </section>
+
+    <!-- PARA QUEM? -->
+    <section class="section-gray" id="publico">
+        <div class="sec-header">
+            <div>
+                <div class="section-label">Para Você</div>
+                <h2 class="section-title">Feito para <span>Professores e Alunos</span></h2>
+                <p class="section-sub">Descubra as vantagens e produtos pensados especialmente para cada público.</p>
+            </div>
+        </div>
+
+        <div class="publico-grid">
+            <div class="publico-card">
+                <div class="pc-icon" style="background:var(--yellow);color:var(--yellow-d);">🧑‍🏫</div>
+                <h3>Para Professores</h3>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> Descontos exclusivos</li>
+                    <li><i class="fas fa-check-circle"></i> Materiais didáticos</li>
+                    <li><i class="fas fa-check-circle"></i> Produtos para organização</li>
+                    <li><i class="fas fa-check-circle"></i> Ferramentas criativas</li>
+                </ul>
+                <a href="#" class="btn-outline-purple">Ver produtos <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="publico-card">
+                <div class="pc-icon" style="background:var(--pink-l);color:var(--pink);">🎓</div>
+                <h3>Para Alunos</h3>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> Kits escolares completos</li>
+                    <li><i class="fas fa-check-circle"></i> Cadernos e agendas</li>
+                    <li><i class="fas fa-check-circle"></i> Mochilas e estojos</li>
+                    <li><i class="fas fa-check-circle"></i> Materiais de arte e desenho</li>
+                </ul>
+                <a href="#" class="btn-outline-purple">Ver produtos <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- DEPOIMENTOS -->
+    <section class="section" id="depoimentos">
+        <div class="sec-header">
+            <div>
+                <div class="section-label">O que dizem</div>
+                <h2 class="section-title">Nossos <span>Clientes</span></h2>
+                <p class="section-sub">A satisfação de quem usa nossos produtos é a nossa maior inspiração.</p>
+            </div>
+        </div>
+
+        <div class="depo-grid">
+            <div class="depo-card">
+                <div class="depo-stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                        class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p>"A Papel & Cor tem os melhores materiais! Sou professora e sempre encontro tudo o que preciso para
+                    minhas aulas e para os meus alunos. Qualidade impecável e entrega super rápida!"</p>
+                <div class="depo-author">
+                    <img src="https://via.placeholder.com/60/BA68C8/FFFFFF?text=A" alt="Avatar" class="depo-avatar" />
+                    <div>
+                        <strong>Ana Paula S.</strong>
+                        <span>Professora de Artes</span>
+                    </div>
+                </div>
+            </div>
+            <div class="depo-card">
+                <div class="depo-stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                        class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                </div>
+                <p>"Adoro comprar meus materiais aqui! Os cadernos são lindos e as canetas escrevem super bem. Meus
+                    estudos ficaram muito mais divertidos e organizados. Recomendo!"</p>
+                <div class="depo-author">
+                    <img src="https://via.placeholder.com/60/EC407A/FFFFFF?text=J" alt="Avatar" class="depo-avatar" />
+                    <div>
+                        <strong>João Pedro M.</strong>
+                        <span>Estudante Universitário</span>
+                    </div>
+                </div>
+            </div>
+            <div class="depo-card">
+                <div class="depo-stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                        class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p>"Variedade incrível e preços justos. A equipe é muito atenciosa e sempre me ajuda a encontrar os
+                    materiais mais inovadores para os projetos da minha escola. Excelente!"</p>
+                <div class="depo-author">
+                    <img src="https://via.placeholder.com/60/2196F3/FFFFFF?text=M" alt="Avatar" class="depo-avatar" />
+                    <div>
+                        <strong>Mariana L.</strong>
+                        <span>Coordenadora Pedagógica</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOBRE NÓS -->
+    <section class="section-gray" id="sobre">
+        <div class="sec-header">
+            <div>
+                <div class="section-label">Nossa História</div>
+                <h2 class="section-title">Sobre a <span>Papel & Cor</span></h2>
+                <p class="section-sub">Conheça um pouco mais sobre nossa paixão por papelaria e educação.</p>
+            </div>
+        </div>
+
+        <div class="sobre-grid">
+            <div class="sobre-left">
+                <img src="https://via.placeholder.com/500x350/BA68C8/FFFFFF?text=Nossa+Loja" alt="Nossa Loja"
+                    class="sobre-img" />
+                <div class="sobre-float">
+                    <i class="fas fa-heart"></i>
+                    <span>Desde 2015</span>
+                </div>
+            </div>
+            <div class="sobre-right">
+                <p>A Papel & Cor nasceu em 2015 com o sonho de oferecer os melhores materiais de papelaria para inspirar
+                    a criatividade e facilitar o aprendizado. Acreditamos que um bom material faz toda a diferença no
+                    processo educacional e criativo.</p>
+                <p>Nossa curadoria é feita com carinho, buscando produtos inovadores, de alta qualidade e que atendam às
+                    necessidades de professores e alunos, desde o ensino fundamental até a universidade e o ambiente
+                    profissional.</p>
+                <div class="sobre-nums">
+                    <div class="sn-item">
+                        <div class="sn-num">7+</div>
+                        <div class="sn-label">Anos de Experiência</div>
+                    </div>
+                    <div class="sn-item">
+                        <div class="sn-num">20k+</div>
+                        <div class="sn-label">Clientes Satisfeitos</div>
+                    </div>
+                    <div class="sn-item">
+                        <div class="sn-num">100%</div>
+                        <div class="sn-label">Qualidade Garantida</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BANNER CTA -->
+    <div class="cta-banner">
+        <div class="cta-content">
+            <h2>Sua criatividade não tem limites! <span>Comece agora.</span></h2>
+            <p>Explore nossa vasta seleção de produtos e encontre a inspiração que você precisa.</p>
+        </div>
+        <div class="cta-btns">
+            <a href="#destaques" class="btn-white"><i class="fas fa-palette"></i> Ver todos os produtos</a>
+            <a href="https://wa.me/5511999990000" class="btn-outline-w" target="_blank"><i class="fab fa-whatsapp"></i>
+                Falar conosco</a>
+        </div>
+    </div>
+
+    <!-- CONTATO -->
+    <section class="section" id="contato">
+        <div class="sec-header">
+            <div>
+                <div class="section-label">Fale Conosco</div>
+                <h2 class="section-title">Entre em <span>Contato</span></h2>
+                <p class="section-sub">Tire suas dúvidas, faça sugestões ou solicite um orçamento personalizado.</p>
+            </div>
+        </div>
+
+        <div class="contato-grid">
+            <div class="contato-info">
+                <div class="ci-item">
+                    <div class="ci-icon" style="background:var(--purple-s);color:var(--purple-d);"><i
+                            class="fas fa-map-marker-alt"></i></div>
+                    <div class="ci-text">
+                        <strong>Endereço</strong>
+                        <span>Rua da Papelaria, 456 - Centro, São Paulo - SP</span>
+                    </div>
+                </div>
+                <div class="ci-item">
+                    <div class="ci-icon" style="background:var(--pink-l);color:var(--pink);"><i
+                            class="fas fa-phone"></i></div>
+                    <div class="ci-text">
+                        <strong>Telefone</strong>
+                        <span>(11) 3333-4444</span>
+                    </div>
+                </div>
+                <div class="ci-item">
+                    <div class="ci-icon" style="background:var(--yellow);color:var(--yellow-d);"><i
+                            class="fab fa-whatsapp"></i></div>
+                    <div class="ci-text">
+                        <strong>WhatsApp</strong>
+                        <span>(11) 99999-0000 <a href="https://wa.me/5511999990000" target="_blank">(Enviar
+                                mensagem)</a></span>
+                    </div>
+                </div>
+                <div class="ci-item">
+                    <div class="ci-icon" style="background:var(--blue);color:var(--blue);"><i
+                            class="fas fa-envelope"></i></div>
+                    <div class="ci-text">
+                        <strong>E-mail</strong>
+                        <span>contato@papelecor.com.br <a href="mailto:contato@papelecor.com.br">(Enviar
+                                e-mail)</a></span>
+                    </div>
+                </div>
+                <div class="ci-item">
+                    <div class="ci-icon" style="background:var(--green);color:var(--green);"><i
+                            class="fas fa-clock"></i></div>
+                    <div class="ci-text">
+                        <strong>Horário de Atendimento</strong>
+                        <span>Segunda a Sexta: 09h às 18h<br />Sábado: 09h às 13h</span>
+                    </div>
+                </div>
+            </div>
+            <div class="contato-form">
+                <h3 class="form-title">Envie sua <span>Mensagem</span></h3>
+                <p class="form-sub">Preencha o formulário abaixo e entraremos em contato o mais breve possível.</p>
+                <form onsubmit="handleContato(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nome">Nome</label>
+                            <input type="text" id="nome" placeholder="Seu nome completo" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="email">E-mail</label>
+                            <input type="email" id="email" placeholder="seu@email.com" required />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="assunto">Assunto</label>
+                        <input type="text" id="assunto" placeholder="Assunto da mensagem" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="mensagem">Mensagem</label>
+                        <textarea id="mensagem" placeholder="Digite sua mensagem aqui..." required></textarea>
+                    </div>
+                    <button type="submit" class="form-submit"><i class="fas fa-paper-plane"></i> Enviar
+                        Mensagem</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <div class="newsletter">
+        <div class="news-text">
+            <h3>Receba as melhores <span>ofertas!</span></h3>
+            <p>Cadastre seu e-mail e fique por dentro dos lançamentos e promoções exclusivas.</p>
+        </div>
+        <form class="news-form" onsubmit="handleNewsletter(event)">
+            <input type="email" placeholder="seu@email.com" required />
+            <button type="submit">Cadastrar</button>
+        </form>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-about">
+                <a href="#" class="logo">
+                    <div class="logo-icon"><i class="fas fa-pencil-ruler"></i></div>
+                    <div class="logo-text">
+                        <span style="font-family:'Fredoka One',cursive;font-size:26px;color:white;">Papel & Cor</span>
+                        <span style="color:rgba(255,255,255,0.4);font-size:9px;letter-spacing:3px;">SUA PAPELARIA
+                            CRIATIVA</span>
+                    </div>
+                </a>
+                <p>Inspirando a criatividade e o aprendizado desde 2015. Qualidade e variedade para todos os seus
+                    projetos.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Navegação</h4>
+                <ul>
+                    <li><a href="#home"><i class="fas fa-chevron-right"></i> Início</a></li>
+                    <li><a href="#destaques"><i class="fas fa-chevron-right"></i> Destaques</a></li>
+                    <li><a href="#categorias"><i class="fas fa-chevron-right"></i> Categorias</a></li>
+                    <li><a href="#ofertas"><i class="fas fa-chevron-right"></i> Ofertas</a></li>
+                    <li><a href="#publico"><i class="fas fa-chevron-right"></i> Para Você</a></li>
+                    <li><a href="#sobre"><i class="fas fa-chevron-right"></i> Sobre nós</a></li>
+                    <li><a href="#contato"><i class="fas fa-chevron-right"></i> Contato</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Categorias</h4>
+                <ul>
+                    <li><a href="#categorias"><i class="fas fa-chevron-right"></i> Canetas & Lápis</a></li>
+                    <li><a href="#categorias"><i class="fas fa-chevron-right"></i> Cadernos & Blocos</a></li>
+                    <li><a href="#categorias"><i class="fas fa-chevron-right"></i> Materiais de Arte</a></li>
+                    <li><a href="#categorias"><i class="fas fa-chevron-right"></i> Mochilas & Estojos</a></li>
+                    <li><a href="#categorias"><i class="fas fa-chevron-right"></i> Escritório</a></li>
+                    <li><a href="#categorias"><i class="fas fa-chevron-right"></i> Presentes</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contato</h4>
+                <ul>
+                    <li><a href="#"><i class="fas fa-map-marker-alt"></i> R. da Papelaria, 456 — SP</a></li>
+                    <li><a href="#"><i class="fas fa-phone"></i> (11) 3333-4444</a></li>
+                    <li><a href="#"><i class="fab fa-whatsapp"></i> (11) 99999-0000</a></li>
+                    <li><a href="#"><i class="fas fa-envelope"></i> contato@papelecor.com.br</a></li>
+                    <li><a href="#"><i class="fas fa-clock"></i> Seg–Sex: 09h às 18h</a></li>
+                    <li><a href="#"><i class="fas fa-clock"></i> Sáb: 09h às 13h</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 <span>Papel & Cor Papelaria Criativa</span>. Todos os direitos reservados.</p>
+            <div class="footer-selos">
+                <div class="footer-selo"><i class="fas fa-shield-halved"></i> Site Seguro</div>
+                <div class="footer-selo"><i class="fas fa-truck"></i> Frete Grátis</div>
+                <div class="footer-selo"><i class="fas fa-percent"></i> Descontos Especiais</div>
+                <div class="footer-selo"><i class="fas fa-credit-card"></i> 6x sem juros</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WHATSAPP -->
+    <a href="https://wa.me/5511999990000" class="wpp-btn" target="_blank" title="WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="./assets/js/script.js"></script>
+
+</body>
+
+</html>
